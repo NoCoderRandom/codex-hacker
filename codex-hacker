@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cleanup() {
+  printf '\033[0m'
+  printf '\033]10;?\007' 2>/dev/null || true
+  printf '\033]11;?\007' 2>/dev/null || true
+}
+trap cleanup EXIT
+
+clear
+
+# Svart bakgrund + grön standardtext
+printf '\033]10;#00ff66\007'
+printf '\033]11;#000000\007'
+
+# Försök ändra ANSI-paletten till hackerfärger
+printf '\033]4;0;#000000\007'   # black
+printf '\033]4;1;#ff0033\007'   # red
+printf '\033]4;2;#00ff66\007'   # green
+printf '\033]4;3;#ffd000\007'   # yellow
+printf '\033]4;7;#00ff66\007'   # white -> green
+printf '\033]4;8;#003300\007'   # bright black
+printf '\033]4;9;#ff3355\007'   # bright red
+printf '\033]4;10;#66ff99\007'  # bright green
+printf '\033]4;11;#ffee66\007'  # bright yellow
+printf '\033[40m\033[1;32m'
+
+echo "╔════════════════════════════════════╗"
+echo "║        CODEX HACKER MODE           ║"
+echo "║     temporary terminal palette     ║"
+echo "╚════════════════════════════════════╝"
+printf '\033[0m\n'
+
+codex "$@"
